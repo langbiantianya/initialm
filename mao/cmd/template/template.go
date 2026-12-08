@@ -6,6 +6,7 @@ type TemplateData interface {
 
 type ExportData interface {
 	B64Zip() (string, error)
+	FileName() (string, error)
 }
 
 type Template interface {

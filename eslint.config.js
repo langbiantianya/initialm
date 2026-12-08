@@ -11,6 +11,7 @@ const gitignorePath = fileURLToPath(new URL('./.gitignore', import.meta.url));
 /** @type {import('eslint').Linter.Config[]} */
 export default [
 	includeIgnoreFile(gitignorePath),
+	{ ignores: ['src/lib/wsam/wasm_exec.js'] },
 	js.configs.recommended,
 	...svelte.configs.recommended,
 	prettier,
