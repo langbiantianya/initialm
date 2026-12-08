@@ -1,36 +1,28 @@
 {
-    "name": "java web基础模板",
-    "group": "web 模板",
-    "components": [
-        {
-            "label": "Hello Text?",
-            "tips": "你好文字",
-            "type": "text",
-            "key": "HelloText",
-            "validate": {
-                "required": true,
-                "ValidatorExpr": {
-                    "type": "pattern",
-                    "rule": "^[^0-9]*",
-                    "message": "Hello 不可为数字"
-                }
-            }
-        }
-    ],
-    "variable": [
-        {
-            "filePath": "main.go"
-        },
-        {
-            "key": "HelloFile",
-            "type": "file",
-            "filePath": "public/static/HelloFile.docx"
-        }
-    ],
-    "path": [
-        {
-            "source": "go.modd",
-            "target": "go.mod"
-        }
-    ]
+	"version": 1,
+	"name": "java web基础模板",
+	"group": "web 模板",
+	"outputName": "{{.HelloText}}.zip",
+	"components": [
+		{
+			"label": "项目名称",
+			"tips": "用于生成压缩包名称和示例内容",
+			"type": "text",
+			"key": "HelloText",
+			"validate": {
+				"required": true,
+				"validatorExpr": {
+					"type": "pattern",
+					"rule": "^[^0-9]*$",
+					"message": "项目名称不能包含数字"
+				}
+			}
+		}
+	],
+	"variable": [
+		{
+			"filePath": "src/main/java/Hello.java",
+			"type": "text"
+		}
+	]
 }

@@ -1,82 +1,85 @@
 {
-    "name": "数据上报模板1",
-    "group": "数据上报",
-    "components": [
-        {
-            "label": "Hello Text?",
-            "tips": "你好文字",
-            "type": "text",
-            "key": "HelloText",
-            "validate": {
-                "required": true,
-                "ValidatorExpr": {
-                    "type": "pattern",
-                    "rule": "^[^0-9]*",
-                    "message": "Hello 不可为数字"
-                }
-            }
-        },
-        {
-            "label": "Hello File?",
-            "tips": "你好文件",
-            "type": "file",
-            "key": "HelloFile",
-            "validate": {
-                "required": true
-            }
-        },
-        {
-            "label": "Hello Select?",
-            "tips": "你好下拉框",
-            "type": "select",
-            "options": [
-                {
-                    "lable": "下拉框1",
-                    "value": "下拉框value1"
-                },
-                {
-                    "lable": "下拉框2",
-                    "value": "下拉框value2",
-                    "default": true
-                }
-            ],
-            "key": "HelloSelect",
-            "validate": {
-                "required": true
-            }
-        },
-        {
-            "label": "Hello Checkbox?",
-            "tips": "你好多选框",
-            "type": "checkbox",
-            "options": [
-                {
-                    "lable": "多选框1",
-                    "value": "多选框value1",
-                    "required": true
-                },
-                {
-                    "lable": "多选框2",
-                    "value": "多选框value2"
-                }
-            ],
-            "key": "HelloCheckbox"
-        }
-    ],
-    "variable": [
-        {
-            "filePath": "main.go"
-        },
-        {
-            "key": "HelloFile",
-            "type": "file",
-            "filePath": "public/static/HelloFile.docx"
-        }
-    ],
-    "path": [
-        {
-            "source": "go.modd",
-            "target": "go.mod"
-        }
-    ]
+	"version": 1,
+	"name": "数据上报模板1",
+	"group": "数据上报",
+	"outputName": "{{.HelloText}}.zip",
+	"components": [
+		{
+			"label": "项目名称",
+			"tips": "用于生成压缩包名称和示例内容",
+			"type": "text",
+			"key": "HelloText",
+			"validate": {
+				"required": true,
+				"validatorExpr": {
+					"type": "pattern",
+					"rule": "^[^0-9]*$",
+					"message": "项目名称不能包含数字"
+				}
+			}
+		},
+		{
+			"label": "示例文件",
+			"tips": "上传后会替换模板中的占位文件",
+			"type": "file",
+			"key": "HelloFile",
+			"validate": {
+				"required": true
+			}
+		},
+		{
+			"label": "示例选项",
+			"tips": "选择生成参数",
+			"type": "select",
+			"options": [
+				{
+					"label": "选项一",
+					"value": "option-1"
+				},
+				{
+					"label": "选项二",
+					"value": "option-2",
+					"default": true
+				}
+			],
+			"key": "HelloSelect",
+			"validate": {
+				"required": true
+			}
+		},
+		{
+			"label": "示例多选",
+			"tips": "可以同时选择多个值",
+			"type": "checkbox",
+			"options": [
+				{
+					"label": "多选项一",
+					"value": "checkbox-1",
+					"default": true
+				},
+				{
+					"label": "多选项二",
+					"value": "checkbox-2"
+				}
+			],
+			"key": "HelloCheckbox"
+		}
+	],
+	"variable": [
+		{
+			"filePath": "main.go",
+			"type": "text"
+		},
+		{
+			"key": "HelloFile",
+			"type": "file",
+			"filePath": "public/static/HelloFile.docx"
+		}
+	],
+	"path": [
+		{
+			"source": "go.modd",
+			"target": "go.mod"
+		}
+	]
 }
